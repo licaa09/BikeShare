@@ -31,11 +31,39 @@ namespace BikeShareSP
                         break;
                     case "2":
                         // TODO: Implementar Cadastro conforme [REQ-02] da UC4
-                        Console.WriteLine("Funcionalidade em desenvolvimento...");
+                        Console.WriteLine("Digite o novo modelo para cadastrar: ");
+                        string novaBicicleta = Console.ReadLine();
+
+                        if (novaBicicleta != "")
+                        {
+                            bicicletas.Add(novaBicicleta);
+                            Console.WriteLine("Modelo cadastrado com sucesso!");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Erro: espaço vazio.");
+                        }
                         break;
                     case "3":
                         // TODO: Implementar Lógica de Aluguel conforme [REQ-03] da UC4
-                        Console.WriteLine("Funcionalidade em desenvolvimento...");
+                        Console.WriteLine("Escolha qual modelo você deseja alugar: ");
+                        string busca = Console.ReadLine();
+                        bool encontrou = false;
+
+                        for (int i = 0; i < bicicletas.Count; i++)
+                        {
+                            if (bicicletas[i] == busca)
+                            {
+                                bicicletas.RemoveAt(i);
+                                Console.WriteLine("Aluguel realizado.");
+                                encontrou = true;
+                                break;
+                            }
+                        }
+                        if (encontrou == false)
+                        {
+                            Console.WriteLine("Modelo não encontrado.");
+                        }
                         break;
                     case "0":
                         emExecucao = false;
